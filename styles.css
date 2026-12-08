@@ -10996,50 +10996,40 @@ video {
 }
 
 .reviews-split-title {
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-size: clamp(2.15rem, 3.8vw, 3rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: #FFFFFF;
-  margin: 0 0 14px 0;
-}
-
-.reviews-split-subtitle {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #CBD5E1;
-  margin: 0 0 28px 0;
-  max-width: 460px;
+  margin: 0 0 36px 0;
 }
 
 .reviews-metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 28px 36px;
 }
 
-.reviews-metric-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  padding: 18px 20px;
-  backdrop-filter: blur(8px);
+.reviews-metric-item {
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .reviews-metric-val {
   display: block;
-  font-size: 1.5rem;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
   font-weight: 800;
-  color: #F5B731;
-  line-height: 1.15;
-  margin-bottom: 4px;
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin-bottom: 6px;
 }
 
 .reviews-metric-label {
   display: block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #E2E8F0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #CBD5E1;
 }
 
 .reviews-columns-wrap {
@@ -11094,13 +11084,13 @@ video {
 
 .tp-review-card {
   background: #FFFFFF;
-  border: 1px solid #F3D082;
+  border: none;
   border-radius: 16px;
-  padding: 20px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 6px 18px rgba(7, 24, 38, 0.06);
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(5, 29, 49, 0.18);
 }
 
 .tp-stars {
@@ -11114,7 +11104,7 @@ video {
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 3px;
+  border-radius: 2px;
   background-color: #00B67A;
   color: #FFFFFF;
   font-size: 0.75rem;
@@ -11123,25 +11113,23 @@ video {
 
 .tp-quote {
   margin: 0;
-  color: #071826;
-  font-size: 0.9rem;
-  line-height: 1.58;
+  color: #0F172A;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 .tp-author {
   display: flex;
   align-items: center;
-  gap: 10px;
-  border-top: 1px solid #E5E7EB;
-  padding-top: 10px;
+  gap: 12px;
+  padding-top: 4px;
 }
 
 .tp-avatar {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  color: #FFFFFF;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -11155,15 +11143,22 @@ video {
 }
 
 .tp-author-meta strong {
-  color: #071826;
+  color: #0F172A;
   font-size: 0.875rem;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .tp-author-meta span {
-  color: #475569;
+  color: #64748B;
   font-size: 0.75rem;
   margin-top: 2px;
+}
+
+.tp-author-meta abbr {
+  text-decoration: none;
+  font-weight: 700;
+  color: #94A3B8;
+  margin-right: 3px;
 }
 
 @media (max-width: 1024px) {
@@ -11375,4 +11370,27 @@ main > section:nth-of-type(odd) .hero-btn-outline:hover,
 .site-footer .footer-col:first-child > span:first-child {
   background: transparent !important;
   padding: 0 !important;
+}
+
+/* Brand Logo Image Sizing (Standard & White Variants) */
+.brand-logo-img {
+  width: auto;
+  height: 34px;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-logo-img.brand-logo-white {
+  height: 38px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .brand-logo-img {
+    height: 30px;
+  }
+  .brand-logo-img.brand-logo-white {
+    height: 34px;
+  }
 }
