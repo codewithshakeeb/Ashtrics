@@ -1008,16 +1008,30 @@ function initMasterUxControls() {
   let mouseOffsetY = 0;
   let isDragging = false;
   let dragStartX = 0;
+  let dragStartY = 0;
   let dragStartPhi = 0;
+  let dragStartTheta = 0;
   let autoSpin = !prefersReducedMotion;
+  let activeJur = 'both';
+  let resumeSpinTimer = null;
+  let isHeroVisible = true;
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isHeroVisible = entry.isIntersecting;
+      });
+    }, { rootMargin: '150px' });
+    heroObserver.observe(hero);
+  }
 
   hero.addEventListener('mousemove', (e) => {
     if (isDragging) return;
     const rect = hero.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseOffsetX = nx * 0.55;
-    mouseOffsetY = ny * 0.22;
+    mouseOffsetX = nx * 0.75;
+    mouseOffsetY = ny * 0.28;
   }, { passive: true });
 
   hero.addEventListener('mouseleave', () => {
@@ -1028,19 +1042,30 @@ function initMasterUxControls() {
   globeCanvas.addEventListener('pointerdown', (e) => {
     isDragging = true;
     autoSpin = false;
+    if (resumeSpinTimer) clearTimeout(resumeSpinTimer);
     dragStartX = e.clientX;
+    dragStartY = e.clientY;
     dragStartPhi = targetPhi;
+    dragStartTheta = targetTheta;
     globeCanvas.setPointerCapture(e.pointerId);
   });
 
   globeCanvas.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
     const dx = e.clientX - dragStartX;
-    targetPhi = dragStartPhi + dx * 0.006;
+    const dy = e.clientY - dragStartY;
+    targetPhi = dragStartPhi + dx * 0.0065;
+    targetTheta = Math.max(0.12, Math.min(0.95, dragStartTheta + dy * 0.004));
   });
 
   const endDrag = () => {
+    if (!isDragging) return;
     isDragging = false;
+    if (activeJur === 'both' && !prefersReducedMotion) {
+      resumeSpinTimer = setTimeout(() => {
+        autoSpin = true;
+      }, 2200);
+    }
   };
   globeCanvas.addEventListener('pointerup', endDrag);
   globeCanvas.addEventListener('pointercancel', endDrag);
@@ -1053,6 +1078,8 @@ function initMasterUxControls() {
   switchBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const jur = btn.getAttribute('data-jurisdiction') || 'both';
+      activeJur = jur;
+      if (resumeSpinTimer) clearTimeout(resumeSpinTimer);
       switchBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
@@ -1072,41 +1099,43 @@ function initMasterUxControls() {
   function startFallbackCanvasGlobe() {
     const ctx = globeCanvas.getContext('2d');
     if (!ctx) return;
-    const size = 560;
+    const size = 780;
     globeCanvas.width = size;
     globeCanvas.height = size;
     const cx = size / 2;
     const cy = size / 2;
-    const r = size * 0.44;
+    const r = size * 0.45;
 
     const draw = () => {
-      if (autoSpin && !isDragging) targetPhi += 0.0025;
-      currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
-      currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
+      if (isHeroVisible) {
+        if (autoSpin && !isDragging) targetPhi += 0.0022;
+        currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
+        currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
 
-      ctx.clearRect(0, 0, size, size);
-      const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
-      grad.addColorStop(0, '#0B3B60');
-      grad.addColorStop(0.65, '#061A30');
-      grad.addColorStop(1, '#040E1A');
+        ctx.clearRect(0, 0, size, size);
+        const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.28, r * 0.08, cx, cy, r);
+        grad.addColorStop(0, '#125386');
+        grad.addColorStop(0.65, '#082542');
+        grad.addColorStop(1, '#041222');
 
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(0, 101, 153, 0.7)';
-      ctx.stroke();
-
-      // Latitude / Longitude wireframe
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.lineWidth = 1;
-      for (let lat = -60; lat <= 60; lat += 30) {
-        const y = cy + Math.sin((lat * Math.PI) / 180) * r;
-        const rx = Math.cos((lat * Math.PI) / 180) * r;
         ctx.beginPath();
-        ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
         ctx.stroke();
+
+        // Latitude wireframe
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = 1.25;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const y = cy + Math.sin((lat * Math.PI) / 180) * r;
+          const rx = Math.cos((lat * Math.PI) / 180) * r;
+          ctx.beginPath();
+          ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
       requestAnimationFrame(draw);
     };
@@ -1116,26 +1145,28 @@ function initMasterUxControls() {
   import('https://esm.sh/cobe@0.6.3')
     .then(({ default: createGlobe }) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const renderSize = 780;
       createGlobe(globeCanvas, {
         devicePixelRatio: dpr,
-        width: 560 * dpr,
-        height: 560 * dpr,
+        width: renderSize * dpr,
+        height: renderSize * dpr,
         phi: currentPhi,
         theta: currentTheta,
         dark: 1,
-        diffuse: 1.35,
-        mapSamples: 14000,
-        mapBrightness: 6.5,
-        baseColor: [0.03, 0.14, 0.26],
-        markerColor: [0.95, 0.66, 0.09],
-        glowColor: [0.0, 0.36, 0.58],
+        diffuse: 1.85,
+        mapSamples: 18000,
+        mapBrightness: 9.5,
+        baseColor: [0.06, 0.22, 0.40],
+        markerColor: [1.0, 0.72, 0.15],
+        glowColor: [0.14, 0.62, 0.92],
         markers: [
-          { location: [39.8283, -98.5795], size: 0.07 }, // United States
-          { location: [51.5072, -0.1276], size: 0.07 }   // United Kingdom
+          { location: [39.8283, -98.5795], size: 0.09 }, // United States
+          { location: [51.5072, -0.1276], size: 0.09 }   // United Kingdom
         ],
         onRender: (state) => {
+          if (!isHeroVisible) return;
           if (autoSpin && !isDragging) {
-            targetPhi += 0.0025;
+            targetPhi += 0.0022;
           }
           currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
           currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
