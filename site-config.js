@@ -1,22 +1,21 @@
 /**
- * Fintrix Global — Centralized Site Configuration
+ * Ashtrics Inc — Centralized Site Configuration
  * Populate [REAL DATA NEEDED] fields before custom domain launch.
  */
-window.FINTRIX_CONFIG = {
-  brandName: 'Fintrix Global',
-  canonicalBaseUrl: 'https://fintirx-global.vercel.app', // [REAL DATA NEEDED: Switch to https://fintrixglobal.com when DNS is connected]
+window.Ashtrics_CONFIG = {
+  brandName: 'Ashtrics Inc',
+  canonicalBaseUrl: 'https://ashtrics-inc.vercel.app', // [REAL DATA NEEDED: Switch to https://ashtricsinc.com when DNS is connected]
   contact: {
-    phoneDisplay: '+92 300 1234567', // [REAL DATA NEEDED: Replace with verified business phone]
-    phoneHref: 'tel:+923001234567',
-    whatsappNumber: '923001234567', // [REAL DATA NEEDED: Replace with verified WhatsApp Business number]
-    email: 'support@fintrixglobal.com',
-    hours: 'Mon – Fri: 9:00 AM – 6:00 PM PKT',
-    officeAddress: 'Karachi, Pakistan' // [REAL DATA NEEDED: Add full verified street address & SECP registration]
+    phoneDisplay: 'WhatsApp / Email Support', // [REAL DATA NEEDED: Replace with verified business phone]
+    phoneHref: 'tel:WhatsApp / Email Support',
+    whatsappNumber: '', // [REAL DATA NEEDED: Replace with verified WhatsApp Business number]
+    email: 'support@ashtricsinc.com',
+    hours: 'Mon – Fri: 9:00 AM – 6:00 PM (UTC+5)',
+    officeAddress: 'Global Remote | Operating Worldwide' // [REAL DATA NEEDED: Add full verified street address]
   },
-  // [OWNER TO CONFIRM FINAL COPY]: Update hero headline/description for US-only vs US/UK scope.
   hero: {
-    headline: 'Formation Faster',
-    description: 'Launch your business from anywhere in the world. We handle the paperwork, filings, and compliance so you can focus on building your vision.'
+    headline: 'Your company in the US or UK, built for <span class="hero-highlight">global business.</span>',
+    description: 'Form a US LLC or a UK Ltd and bank, trade and grow across borders, with every filing handled for you.'
   },
   // [OWNER TO CONFIRM FINAL COPY]: 6 Core Services for "Start Smart. Stay Compliant."
   coreServices: [

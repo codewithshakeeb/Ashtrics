@@ -1,5 +1,5 @@
 /**
- * Fintrix Global - Production Client Script
+ * Ashtrics Inc - Production Client Script
  * Dual-Jurisdiction US & UK Company Formation & Compliance Ecosystem
  */
 
@@ -104,11 +104,11 @@ function initDropdownMenus() {
 }
 
 /* ==========================================================================
-   4. 5-Step Business Journey + Interactive Fintrix Client Console
+   4. 5-Step Business Journey + Interactive ASHTRICS FILING WORKFLOW
    ========================================================================== */
 function initJourneyConsole() {
   const stepsList = document.getElementById('journeyStepsList');
-  const consoleCard = document.getElementById('fintrixClientConsole');
+  const consoleCard = document.getElementById('AshtricsClientConsole');
   if (!stepsList || !consoleCard) return;
 
   const stepMeta = {
@@ -341,7 +341,7 @@ function initPricingSwitcher() {
     const c2 = document.querySelector('#cardPreviewStandard a.btn');
     const c3 = document.querySelector('#cardPreviewComplete a.btn');
     if (c1) {
-      c1.textContent = isUS ? 'Choose Starter' : 'Choose Essential';
+      c1.textContent = isUS ? 'Choose Essential' : 'Choose Essential';
       c1.href = isUS ? 'contact.html?plan=us-starter' : 'contact.html?plan=uk-essential';
     }
     if (c2) {
@@ -376,7 +376,7 @@ function initPricingSwitcher() {
     const p2 = document.querySelector('#pricingCardStandard a.btn');
     const p3 = document.querySelector('#pricingCardComplete a.btn');
     if (p1) {
-      p1.textContent = isUS ? 'Choose Starter' : 'Choose Essential';
+      p1.textContent = isUS ? 'Choose Essential' : 'Choose Essential';
       p1.href = isUS ? 'contact.html?plan=us-starter' : 'contact.html?plan=uk-essential';
     }
     if (p2) {
@@ -590,7 +590,7 @@ function initComparisonFilters() {
       } else if (category === 'gov') {
         const match = row.classList.contains('row-gov');
         row.style.display = match ? '' : 'none';
-        row.style.backgroundColor = match ? '#F4F9FC' : '';
+        row.style.backgroundColor = match ? '#FEF7E6' : '';
       } else if (category === 'tax') {
         const match = row.classList.contains('row-tax');
         row.style.display = match ? '' : 'none';
@@ -892,14 +892,14 @@ function initMasterUxControls() {
   const cookieOk = document.getElementById('cookieOkBtn');
   if (cookiePill && cookieOk) {
     try {
-      if (localStorage.getItem('fintrix_cookie_ok') === '1') {
+      if (localStorage.getItem('Ashtrics_cookie_ok') === '1') {
         cookiePill.classList.add('hidden');
       }
     } catch (_) {}
     cookieOk.addEventListener('click', () => {
       cookiePill.classList.add('hidden');
       try {
-        localStorage.setItem('fintrix_cookie_ok', '1');
+        localStorage.setItem('Ashtrics_cookie_ok', '1');
       } catch (_) {}
     });
   }
@@ -913,13 +913,13 @@ function initMasterUxControls() {
     }
   });
 
-  // 6. Hydrate Hero, Core Services, and Banking Text Cards from FINTRIX_CONFIG
-  const cfg = window.FINTRIX_CONFIG;
+  // 6. Hydrate Hero, Core Services, and Banking Text Cards from Ashtrics_CONFIG
+  const cfg = window.Ashtrics_CONFIG;
   if (cfg) {
     const heroTitle = document.getElementById('heroTitle');
     const heroDesc = document.getElementById('heroDescription');
     if (cfg.hero && heroTitle && cfg.hero.headline) {
-      heroTitle.textContent = cfg.hero.headline;
+      heroTitle.innerHTML = cfg.hero.headline;
     }
     if (cfg.hero && heroDesc && cfg.hero.description) {
       heroDesc.textContent = cfg.hero.description;
@@ -955,3 +955,224 @@ function initMasterUxControls() {
     }
   }
 }
+
+
+/* ==========================================================================
+   COSMIC 3D GLOBE, STARFIELD & JURISDICTION SWITCHER
+   ========================================================================== */
+(function initCosmicHeroGlobe() {
+  const hero = document.getElementById('hero');
+  const globeCanvas = document.getElementById('heroGlobeCanvas');
+  const starsCanvas = document.getElementById('heroStarsCanvas');
+  if (!hero || !globeCanvas) return;
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Subtle Starfield
+  if (starsCanvas) {
+    const sCtx = starsCanvas.getContext('2d');
+    const resizeStars = () => {
+      starsCanvas.width = hero.clientWidth;
+      starsCanvas.height = hero.clientHeight;
+      if (!sCtx) return;
+      sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      const count = Math.min(110, Math.floor((starsCanvas.width * starsCanvas.height) / 9000));
+      for (let i = 0; i < count; i++) {
+        const x = Math.random() * starsCanvas.width;
+        const y = Math.random() * starsCanvas.height * 0.85;
+        const r = Math.random() * 1.4 + 0.3;
+        const alpha = Math.random() * 0.55 + 0.15;
+        sCtx.fillStyle = i % 7 === 0 ? `rgba(233, 163, 29, ${alpha})` : `rgba(255, 255, 255, ${alpha})`;
+        sCtx.beginPath();
+        sCtx.arc(x, y, r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+    };
+    resizeStars();
+    window.addEventListener('resize', resizeStars, { passive: true });
+  }
+
+  // 2. Globe State & Mouse/Drag/Jurisdiction Control
+  // Phi targets (longitude in radians): US ~ 1.65, UK ~ -0.05, Both ~ 0.85
+  const TARGETS = {
+    both: { phi: 0.85, theta: 0.38 },
+    us: { phi: 1.72, theta: 0.42 },
+    uk: { phi: -0.04, theta: 0.52 }
+  };
+
+  let currentPhi = TARGETS.both.phi;
+  let currentTheta = TARGETS.both.theta;
+  let targetPhi = TARGETS.both.phi;
+  let targetTheta = TARGETS.both.theta;
+  let mouseOffsetX = 0;
+  let mouseOffsetY = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartPhi = 0;
+  let autoSpin = !prefersReducedMotion;
+
+  hero.addEventListener('mousemove', (e) => {
+    if (isDragging) return;
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseOffsetX = nx * 0.55;
+    mouseOffsetY = ny * 0.22;
+  }, { passive: true });
+
+  hero.addEventListener('mouseleave', () => {
+    mouseOffsetX = 0;
+    mouseOffsetY = 0;
+  });
+
+  globeCanvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    autoSpin = false;
+    dragStartX = e.clientX;
+    dragStartPhi = targetPhi;
+    globeCanvas.setPointerCapture(e.pointerId);
+  });
+
+  globeCanvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    targetPhi = dragStartPhi + dx * 0.006;
+  });
+
+  const endDrag = () => {
+    isDragging = false;
+  };
+  globeCanvas.addEventListener('pointerup', endDrag);
+  globeCanvas.addEventListener('pointercancel', endDrag);
+
+  // Jurisdiction Switcher Buttons
+  const switchBtns = document.querySelectorAll('.globe-switch-btn');
+  const pinUS = document.getElementById('globePinUS');
+  const pinUK = document.getElementById('globePinUK');
+
+  switchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const jur = btn.getAttribute('data-jurisdiction') || 'both';
+      switchBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      const t = TARGETS[jur] || TARGETS.both;
+      targetPhi = t.phi;
+      targetTheta = t.theta;
+      autoSpin = jur === 'both' && !prefersReducedMotion;
+
+      if (pinUS) pinUS.classList.toggle('is-visible', jur === 'both' || jur === 'us');
+      if (pinUK) pinUK.classList.toggle('is-visible', jur === 'both' || jur === 'uk');
+    });
+  });
+
+  // 3. Render with Cobe (WebGL) or fallback to 2D Canvas 3D Sphere
+  function startFallbackCanvasGlobe() {
+    const ctx = globeCanvas.getContext('2d');
+    if (!ctx) return;
+    const size = 560;
+    globeCanvas.width = size;
+    globeCanvas.height = size;
+    const cx = size / 2;
+    const cy = size / 2;
+    const r = size * 0.44;
+
+    const draw = () => {
+      if (autoSpin && !isDragging) targetPhi += 0.0025;
+      currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
+      currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
+
+      ctx.clearRect(0, 0, size, size);
+      const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
+      grad.addColorStop(0, '#0B3B60');
+      grad.addColorStop(0.65, '#061A30');
+      grad.addColorStop(1, '#040E1A');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(0, 101, 153, 0.7)';
+      ctx.stroke();
+
+      // Latitude / Longitude wireframe
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const y = cy + Math.sin((lat * Math.PI) / 180) * r;
+        const rx = Math.cos((lat * Math.PI) / 180) * r;
+        ctx.beginPath();
+        ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  import('https://esm.sh/cobe@0.6.3')
+    .then(({ default: createGlobe }) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      createGlobe(globeCanvas, {
+        devicePixelRatio: dpr,
+        width: 560 * dpr,
+        height: 560 * dpr,
+        phi: currentPhi,
+        theta: currentTheta,
+        dark: 1,
+        diffuse: 1.35,
+        mapSamples: 14000,
+        mapBrightness: 6.5,
+        baseColor: [0.03, 0.14, 0.26],
+        markerColor: [0.95, 0.66, 0.09],
+        glowColor: [0.0, 0.36, 0.58],
+        markers: [
+          { location: [39.8283, -98.5795], size: 0.07 }, // United States
+          { location: [51.5072, -0.1276], size: 0.07 }   // United Kingdom
+        ],
+        onRender: (state) => {
+          if (autoSpin && !isDragging) {
+            targetPhi += 0.0025;
+          }
+          currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
+          currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
+          state.phi = currentPhi;
+          state.theta = currentTheta;
+        }
+      });
+    })
+    .catch(() => {
+      startFallbackCanvasGlobe();
+    });
+})();
+
+
+/* ==========================================================================
+   CONTACT PAGE ?plan=... AUTO-SELECT
+   ========================================================================== */
+(function initContactPlanPrefill() {
+  const params = new URLSearchParams(window.location.search);
+  const plan = (params.get('plan') || '').toLowerCase();
+  if (!plan) return;
+
+  const sel = document.querySelector('select[name="service"], #serviceInterest, #contactService');
+  if (!sel) return;
+
+  const options = Array.from(sel.options);
+  const match = options.find((opt) => {
+    const val = (opt.value || '').toLowerCase();
+    const txt = (opt.text || '').toLowerCase();
+    if (val === plan) return true;
+    if (plan.includes('uk') && (val.includes('uk') || txt.includes('uk ltd') || txt.includes('uk formation'))) return true;
+    if (plan.includes('us') && (val.includes('us') || txt.includes('us llc') || txt.includes('usa formation'))) return true;
+    return false;
+  });
+
+  if (match) {
+    sel.value = match.value;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+})();
