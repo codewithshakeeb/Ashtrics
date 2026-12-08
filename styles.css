@@ -11394,3 +11394,52 @@ main > section:nth-of-type(odd) .hero-btn-outline:hover,
     height: 34px;
   }
 }
+
+/* Packages & Pricing Section Polish (High-Contrast Amber CTA & Card Alignment) */
+.pricing-jurisdiction-switcher .toggle-pill.active,
+#packagesPreview .toggle-pill.active {
+  background-color: #08253E !important;
+  color: #FFFFFF !important;
+}
+
+#packagesPreview .packages-grid,
+.packages-section .packages-grid {
+  align-items: stretch !important;
+}
+
+#packagesPreview .package-card,
+.packages-section .package-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  transform: none !important;
+  margin-top: 0 !important;
+}
+
+#packagesPreview .package-features,
+.packages-section .package-features {
+  flex: 1 !important;
+}
+
+#packagesPreview .package-card > a.btn,
+.packages-section .package-card > a.btn {
+  margin-top: auto !important;
+}
+
+#packagesPreview .package-card .btn-primary,
+.packages-section .package-card .btn-primary,
+.package-card.featured-package .btn-primary {
+  background-color: #F5B731 !important;
+  border-color: #F5B731 !important;
+  color: #08253E !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(245, 183, 49, 0.28) !important;
+}
+
+#packagesPreview .package-card .btn-primary:hover,
+.packages-section .package-card .btn-primary:hover,
+.package-card.featured-package .btn-primary:hover {
+  background-color: #E0A31F !important;
+  border-color: #E0A31F !important;
+  color: #08253E !important;
+}
