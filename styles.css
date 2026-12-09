@@ -10359,9 +10359,12 @@ video {
   justify-content: center;
   align-items: flex-start;
   cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   contain: layout style;
 }
 
+.hero-globe-canvas-wrap.is-dragging,
 .hero-globe-canvas-wrap:active {
   cursor: grabbing;
 }
@@ -11315,10 +11318,12 @@ main > section:nth-of-type(odd):not(.hero-section) .comp-tab-btn.active {
 .hero-btn-gold,
 .btn-quote-submit,
 main button[type="submit"].btn-primary {
+  background: #F5B731 !important;
   background-color: #F5B731 !important;
-  border-color: #F5B731 !important;
+  background-image: none !important;
+  border: 1.5px solid #F5B731 !important;
   color: #08253E !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   box-shadow: 0 4px 14px rgba(245, 183, 49, 0.28) !important;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
@@ -11328,7 +11333,9 @@ main button[type="submit"].btn-primary {
 .hero-btn-gold:hover,
 .btn-quote-submit:hover,
 main button[type="submit"].btn-primary:hover {
+  background: #E0A31F !important;
   background-color: #E0A31F !important;
+  background-image: none !important;
   border-color: #E0A31F !important;
   color: #08253E !important;
   transform: translateY(-1px);
@@ -11375,23 +11382,24 @@ main > section:nth-of-type(odd) .hero-btn-outline:hover,
 /* Brand Logo Image Sizing (Standard & White Variants) */
 .brand-logo-img {
   width: auto;
-  height: 34px;
+  height: 32px;
   max-width: 180px;
   object-fit: contain;
   display: block;
 }
 
 .brand-logo-img.brand-logo-white {
-  height: 38px;
-  margin-bottom: 16px;
+  height: 36px;
+  max-width: 200px;
+  margin-bottom: 10px;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 768px) {
   .brand-logo-img {
-    height: 30px;
+    height: 36px;
   }
   .brand-logo-img.brand-logo-white {
-    height: 34px;
+    height: 40px;
   }
 }
 
@@ -11429,17 +11437,426 @@ main > section:nth-of-type(odd) .hero-btn-outline:hover,
 #packagesPreview .package-card .btn-primary,
 .packages-section .package-card .btn-primary,
 .package-card.featured-package .btn-primary {
+  background: #F5B731 !important;
   background-color: #F5B731 !important;
-  border-color: #F5B731 !important;
+  background-image: none !important;
+  border: 1.5px solid #F5B731 !important;
   color: #08253E !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   box-shadow: 0 4px 14px rgba(245, 183, 49, 0.28) !important;
 }
 
 #packagesPreview .package-card .btn-primary:hover,
 .packages-section .package-card .btn-primary:hover,
 .package-card.featured-package .btn-primary:hover {
+  background: #E0A31F !important;
   background-color: #E0A31F !important;
+  background-image: none !important;
   border-color: #E0A31F !important;
   color: #08253E !important;
+}
+
+/* Comparison Guide High-Contrast Button & Filter Pills */
+.comparison-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #08253E !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #08253E !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.comparison-guide-btn:hover {
+  background: #0D385C !important;
+  border-color: #0D385C !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(8, 37, 62, 0.2);
+}
+
+#comparisonHome .feature-tab-pill {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+#comparisonHome .feature-tab-pill:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: #F5B731 !important;
+  color: #FFFFFF !important;
+}
+
+#comparisonHome .feature-tab-pill.active {
+  background: #F5B731 !important;
+  color: #08253E !important;
+  border-color: #F5B731 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(245, 183, 49, 0.28) !important;
+}
+
+.hero-btn-whatsapp {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+}
+
+.hero-btn-whatsapp:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* Normalized 14-Card Banking & Merchant Logo Sizing */
+.providers-logo-grid-14 .provider-logo-tile {
+  padding: 14px 18px !important;
+  height: 76px !important;
+}
+
+.providers-logo-grid-14 .provider-logo-img {
+  max-height: 30px !important;
+  max-width: 120px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+.providers-logo-grid-14 .logo-paypal {
+  max-height: 34px !important;
+  max-width: 38px !important;
+}
+
+.providers-logo-grid-14 .logo-stripe,
+.providers-logo-grid-14 .logo-tide,
+.providers-logo-grid-14 .logo-zyla,
+.providers-logo-grid-14 .logo-slash,
+.providers-logo-grid-14 .logo-pingpong {
+  max-height: 32px !important;
+  max-width: 112px !important;
+}
+
+.providers-logo-grid-14 .logo-worldfirst,
+.providers-logo-grid-14 .logo-sunrate,
+.providers-logo-grid-14 .logo-airwallex,
+.providers-logo-grid-14 .logo-taptap,
+.providers-logo-grid-14 .logo-mercury,
+.providers-logo-grid-14 .logo-relay {
+  max-height: 28px !important;
+  max-width: 120px !important;
+}
+
+.providers-logo-grid-14 .logo-wise,
+.providers-logo-grid-14 .logo-payoneer {
+  max-height: 36px !important;
+  max-width: 120px !important;
+  transform: scale(1.16) !important;
+}
+
+/* ==========================================================================
+   COMPLETE MOBILE RESPONSIVENESS OVERHAUL (375px, 390px, 420px, 768px)
+   ========================================================================== */
+
+/* Quote Form Responsive 2-Col -> 1-Col Stacking */
+.quote-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .quote-form-row-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Comparison Table Mobile Swipe Indicator */
+.table-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .table-swipe-hint {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+
+  .table-swipe-hint span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(245, 183, 49, 0.16);
+    border: 1px solid rgba(245, 183, 49, 0.45);
+    color: #F5B731;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  #matrixSection {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+}
+
+/* Reviews Grid Overflow Protection & Mobile Fade Fix */
+.reviews-split-left,
+.reviews-split-right {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reviews-split-subtitle {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  .reviews-split-section {
+    padding: 52px 0 !important;
+  }
+
+  .reviews-columns-wrap {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+/* High Z-Index Layering for Floating WhatsApp, Cookie Notice & Mobile Drawer */
+.floating-whatsapp-btn {
+  z-index: 5000 !important;
+}
+
+#cookiePillNotice {
+  z-index: 4990 !important;
+}
+
+.mobile-drawer {
+  background: rgba(6, 26, 43, 0.92) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: 9999 !important;
+}
+
+.mobile-drawer > .drawer-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.mobile-drawer .drawer-header .brand-logo-img {
+  height: 32px !important;
+  width: auto !important;
+}
+
+.mobile-drawer .drawer-footer .btn-primary {
+  background: #F5B731 !important;
+  background-color: #F5B731 !important;
+  background-image: none !important;
+  border-color: #F5B731 !important;
+  color: #08253E !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 639px) {
+  /* Single-line compact utility bar (hide secondary hours; shown in mobile drawer) */
+  .top-contact-bar {
+    padding: 5px 0 !important;
+  }
+
+  .top-bar-right {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .top-bar-right .top-bar-item:first-child {
+    display: none !important;
+  }
+
+  .top-bar-right .top-bar-item {
+    font-size: 0.72rem !important;
+    white-space: nowrap;
+  }
+
+  /* Compact cookie notice clear of bottom-right WhatsApp button */
+  #cookiePillNotice {
+    left: 12px !important;
+    right: 74px !important;
+    bottom: 14px !important;
+    max-width: none !important;
+    padding: 8px 12px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.35 !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+  }
+
+  #cookiePillNotice .cookie-ok-btn {
+    padding: 6px 12px !important;
+    min-height: 30px !important;
+    font-size: 0.74rem !important;
+    flex-shrink: 0;
+  }
+
+  .floating-whatsapp-btn {
+    right: 14px !important;
+    bottom: 14px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .site-footer {
+    padding-bottom: 5.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Eliminate any gap between sticky navbar and hero */
+  main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .floating-pill-header {
+    margin: 0 !important;
+    top: 0 !important;
+  }
+
+  .floating-pill-header .header-container {
+    height: 64px !important;
+    padding: 0 14px !important;
+    gap: 10px !important;
+  }
+
+  .floating-pill-header .brand-logo-img {
+    height: 32px !important;
+    max-height: 32px !important;
+  }
+
+  .header-actions .btn-primary-nav {
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* Compact mobile hero + 50% bottom-clipped globe framing */
+  .hero-section.hero-cosmic {
+    margin-top: 0 !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 0 !important;
+    min-height: auto !important;
+    overflow: hidden !important;
+  }
+
+  .hero-cosmic .hero-content-wrapper {
+    padding: 0 0.75rem !important;
+  }
+
+  .hero-cosmic .hero-title {
+    font-size: clamp(1.68rem, 6.4vw, 2.2rem) !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.55rem !important;
+  }
+
+  .hero-cosmic .hero-description {
+    font-size: 0.92rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 0.9rem !important;
+  }
+
+  .hero-cosmic .hero-actions {
+    gap: 0.55rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .hero-btn-gold,
+  .hero-btn-outline {
+    min-height: 42px !important;
+    padding: 0.6rem 1.05rem !important;
+    font-size: 0.88rem !important;
+  }
+
+  .hero-trust-pills {
+    gap: 0.35rem !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .hero-trust-pill {
+    font-size: 0.72rem !important;
+    padding: 0.3rem 0.65rem !important;
+  }
+
+  .hero-globe-controls {
+    margin-bottom: 0.5rem !important;
+    padding: 0.22rem !important;
+  }
+
+  .globe-switch-btn {
+    font-size: 0.76rem !important;
+    padding: 0.36rem 0.82rem !important;
+  }
+
+  .hero-globe-pins {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.45rem !important;
+    width: 100%;
+    max-width: 390px;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .globe-pin-card {
+    padding: 0.42rem 0.6rem !important;
+    border-radius: 12px !important;
+    font-size: 0.68rem !important;
+    line-height: 1.25 !important;
+    justify-content: flex-start !important;
+  }
+
+  .hero-globe-canvas-wrap {
+    width: 100% !important;
+    max-width: 500px !important;
+    height: 240px !important;
+    overflow: hidden !important;
+    margin: 0 auto !important;
+  }
+
+  #heroGlobeCanvas {
+    width: 480px !important;
+    height: 480px !important;
+  }
+
+  .hero-globe-glow {
+    width: 500px !important;
+    height: 500px !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-globe-canvas-wrap {
+    max-width: 360px !important;
+    height: 170px !important;
+  }
+
+  #heroGlobeCanvas {
+    width: 340px !important;
+    height: 340px !important;
+  }
+
+  .hero-globe-glow {
+    width: 360px !important;
+    height: 360px !important;
+  }
 }

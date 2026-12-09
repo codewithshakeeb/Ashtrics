@@ -1025,21 +1025,32 @@ function initMasterUxControls() {
     heroObserver.observe(hero);
   }
 
-  hero.addEventListener('mousemove', (e) => {
-    if (isDragging) return;
+  const globeWrap = globeCanvas.closest('.hero-globe-canvas-wrap') || globeCanvas;
+  const globeGlow = globeWrap.querySelector('.hero-globe-glow');
+  let currentTiltX = 0;
+  let currentTiltY = 0;
+  let targetTiltX = 0;
+  let targetTiltY = 0;
+
+  hero.addEventListener('pointermove', (e) => {
+    if (isDragging || e.pointerType === 'touch') return;
     const rect = hero.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseOffsetX = nx * 0.75;
-    mouseOffsetY = ny * 0.28;
+    mouseOffsetX = nx * 1.25;
+    mouseOffsetY = ny * 0.42;
+    targetTiltY = nx * 6;
+    targetTiltX = -ny * 4;
   }, { passive: true });
 
-  hero.addEventListener('mouseleave', () => {
+  hero.addEventListener('pointerleave', () => {
     mouseOffsetX = 0;
     mouseOffsetY = 0;
+    targetTiltX = 0;
+    targetTiltY = 0;
   });
 
-  globeCanvas.addEventListener('pointerdown', (e) => {
+  globeWrap.addEventListener('pointerdown', (e) => {
     isDragging = true;
     autoSpin = false;
     if (resumeSpinTimer) clearTimeout(resumeSpinTimer);
@@ -1047,28 +1058,32 @@ function initMasterUxControls() {
     dragStartY = e.clientY;
     dragStartPhi = targetPhi;
     dragStartTheta = targetTheta;
-    globeCanvas.setPointerCapture(e.pointerId);
+    globeWrap.classList.add('is-dragging');
+    try {
+      globeWrap.setPointerCapture(e.pointerId);
+    } catch (_) { /* ignore if synthetic */ }
   });
 
-  globeCanvas.addEventListener('pointermove', (e) => {
+  globeWrap.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
     const dx = e.clientX - dragStartX;
     const dy = e.clientY - dragStartY;
-    targetPhi = dragStartPhi + dx * 0.0065;
-    targetTheta = Math.max(0.12, Math.min(0.95, dragStartTheta + dy * 0.004));
+    targetPhi = dragStartPhi + dx * 0.008;
+    targetTheta = Math.max(0.12, Math.min(0.95, dragStartTheta + dy * 0.0045));
   });
 
   const endDrag = () => {
     if (!isDragging) return;
     isDragging = false;
+    globeWrap.classList.remove('is-dragging');
     if (activeJur === 'both' && !prefersReducedMotion) {
       resumeSpinTimer = setTimeout(() => {
         autoSpin = true;
       }, 2200);
     }
   };
-  globeCanvas.addEventListener('pointerup', endDrag);
-  globeCanvas.addEventListener('pointercancel', endDrag);
+  globeWrap.addEventListener('pointerup', endDrag);
+  globeWrap.addEventListener('pointercancel', endDrag);
 
   // Jurisdiction Switcher Buttons
   const switchBtns = document.querySelectorAll('.globe-switch-btn');
@@ -1111,6 +1126,15 @@ function initMasterUxControls() {
         if (autoSpin && !isDragging) targetPhi += 0.0022;
         currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
         currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
+        currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+        currentTiltY += (targetTiltY - currentTiltY) * 0.08;
+
+        if (!prefersReducedMotion) {
+          globeCanvas.style.transform = `perspective(1100px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
+          if (globeGlow) {
+            globeGlow.style.transform = `translateX(calc(-50% + ${(currentTiltY * 2.5).toFixed(1)}px)) translateY(${(-currentTiltX * 1.5).toFixed(1)}px)`;
+          }
+        }
 
         ctx.clearRect(0, 0, size, size);
         const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.28, r * 0.08, cx, cy, r);
@@ -1126,16 +1150,55 @@ function initMasterUxControls() {
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
         ctx.stroke();
 
-        // Latitude wireframe
+        // Latitude & 3D Longitude wireframe
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 1, 0, Math.PI * 2);
+        ctx.clip();
+
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
         ctx.lineWidth = 1.25;
+        const tilt = currentTheta * 0.45;
         for (let lat = -60; lat <= 60; lat += 30) {
           const y = cy + Math.sin((lat * Math.PI) / 180) * r;
           const rx = Math.cos((lat * Math.PI) / 180) * r;
           ctx.beginPath();
-          ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, y, rx, Math.max(4, rx * (0.18 + tilt * 0.25)), 0, 0, Math.PI * 2);
           ctx.stroke();
         }
+
+        for (let i = 0; i < 6; i++) {
+          const angle = currentPhi + (i * Math.PI) / 6;
+          const rx = Math.abs(Math.cos(angle)) * r;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, Math.max(2, rx), r, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Project US & UK hub markers
+        const hubs = [
+          { lat: 39.8283, lon: -98.5795, color: '#F5B731' },
+          { lat: 51.5072, lon: -0.1276, color: '#38BDF8' }
+        ];
+        hubs.forEach((hub) => {
+          const phi = (hub.lon * Math.PI) / 180 + currentPhi;
+          const latRad = (hub.lat * Math.PI) / 180;
+          const z = Math.cos(latRad) * Math.cos(phi);
+          if (z > -0.1) {
+            const px = cx + Math.cos(latRad) * Math.sin(phi) * r;
+            const py = cy - Math.sin(latRad) * r + Math.cos(latRad) * Math.cos(phi) * r * tilt * 0.35;
+            const alpha = Math.max(0.25, Math.min(1, z + 0.2));
+            ctx.beginPath();
+            ctx.arc(px, py, 10, 0, Math.PI * 2);
+            ctx.fillStyle = hub.color === '#F5B731' ? `rgba(245, 183, 49, ${alpha * 0.3})` : `rgba(56, 189, 248, ${alpha * 0.3})`;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px, py, 5, 0, Math.PI * 2);
+            ctx.fillStyle = hub.color;
+            ctx.fill();
+          }
+        });
+        ctx.restore();
       }
       requestAnimationFrame(draw);
     };
@@ -1170,6 +1233,14 @@ function initMasterUxControls() {
           }
           currentPhi += (targetPhi + mouseOffsetX - currentPhi) * 0.08;
           currentTheta += (targetTheta + mouseOffsetY - currentTheta) * 0.08;
+          currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+          currentTiltY += (targetTiltY - currentTiltY) * 0.08;
+          if (!prefersReducedMotion) {
+            globeCanvas.style.transform = `perspective(1100px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
+            if (globeGlow) {
+              globeGlow.style.transform = `translateX(calc(-50% + ${(currentTiltY * 2.5).toFixed(1)}px)) translateY(${(-currentTiltX * 1.5).toFixed(1)}px)`;
+            }
+          }
           state.phi = currentPhi;
           state.theta = currentTheta;
         }
