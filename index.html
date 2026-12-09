@@ -418,8 +418,17 @@
           </p>
         </div>
 
+        <!-- Mobile Horizontal Stepper Pills (< 768px) -->
+        <div class="journey-mobile-tabs" id="journeyMobileTabs" role="tablist" aria-label="Business Journey Stages">
+          <button type="button" class="journey-mobile-tab active" data-step="1" role="tab" aria-selected="true">1. Form</button>
+          <button type="button" class="journey-mobile-tab" data-step="2" role="tab" aria-selected="false">2. Set up</button>
+          <button type="button" class="journey-mobile-tab" data-step="3" role="tab" aria-selected="false">3. Operate</button>
+          <button type="button" class="journey-mobile-tab" data-step="4" role="tab" aria-selected="false">4. Protect</button>
+          <button type="button" class="journey-mobile-tab" data-step="5" role="tab" aria-selected="false">5. Comply</button>
+        </div>
+
         <div class="journey-interactive-grid">
-          <!-- Left Column: 5 Interactive Step Items -->
+          <!-- Left Column: 5 Connected Vertical Stepper Items -->
           <div class="journey-accordion-list" id="journeyStepsList">
             <button type="button" class="journey-acc-item active" data-step="1" aria-expanded="true">
               <div class="journey-acc-head">
@@ -427,8 +436,10 @@
                 <h3 class="journey-acc-title">Form &mdash; Register your US LLC or UK LTD</h3>
               </div>
               <div class="journey-acc-body">
-                We run name availability checks, prepare your formation filings, and lodge directly with the state
-                registry or Companies House.
+                <div class="journey-acc-body-inner">
+                  We run name availability checks, prepare your formation filings, and lodge directly with the state
+                  registry or Companies House.
+                </div>
               </div>
             </button>
 
@@ -438,8 +449,10 @@
                 <h3 class="journey-acc-title">Set up &mdash; Get tax IDs and registrations</h3>
               </div>
               <div class="journey-acc-body">
-                We prepare applications for EIN, ITIN, UK VAT, and EORI registrations so your business meets statutory
-                tax identification requirements.
+                <div class="journey-acc-body-inner">
+                  We prepare applications for EIN, ITIN, UK VAT, and EORI registrations so your business meets statutory
+                  tax identification requirements.
+                </div>
               </div>
             </button>
 
@@ -449,8 +462,10 @@
                 <h3 class="journey-acc-title">Operate &mdash; Prepare bank &amp; payment applications</h3>
               </div>
               <div class="journey-acc-body">
-                We assemble your formation packet, address proof, and commercial summary for bank and payment provider
-                applications (approvals decided by each provider).
+                <div class="journey-acc-body-inner">
+                  We assemble your formation packet, address proof, and commercial summary for bank and payment provider
+                  applications (approvals decided by each provider).
+                </div>
               </div>
             </button>
 
@@ -460,8 +475,10 @@
                 <h3 class="journey-acc-title">Protect &mdash; Register your trademark</h3>
               </div>
               <div class="journey-acc-body">
-                Search for conflicting marks and prepare trademark applications with USPTO or UK IPO to protect your
-                brand name, logo, and marketplace listings.
+                <div class="journey-acc-body-inner">
+                  Search for conflicting marks and prepare trademark applications with USPTO or UK IPO to protect your
+                  brand name, logo, and marketplace listings.
+                </div>
               </div>
             </button>
 
@@ -471,8 +488,10 @@
                 <h3 class="journey-acc-title">Comply &mdash; Keep filings &amp; renewals on schedule</h3>
               </div>
               <div class="journey-acc-body">
-                Stay in good standing with advance deadline reminders and support for annual reports, confirmation
-                statements, and federal tax filings.
+                <div class="journey-acc-body-inner">
+                  Stay in good standing with advance deadline reminders and support for annual reports, confirmation
+                  statements, and federal tax filings.
+                </div>
               </div>
             </button>
           </div>
@@ -481,75 +500,119 @@
           <div class="console-preview-card" id="AshtricsClientConsole">
             <div class="console-card-header">
               <div>
-                <span
-                  style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4A6572; letter-spacing: 0.05em;">ASHTRICS
-                  FILING WORKFLOW</span>
-                <h4 id="consoleActiveHeading"
-                  style="font-size: 1.25rem; font-weight: 800; color: #0B192C; margin: 4px 0 0 0;">Stage 1: Entity
-                  Formation</h4>
+                <span class="console-eyebrow">ASHTRICS FILING WORKFLOW</span>
+                <h4 id="consoleActiveHeading" class="console-active-heading">Stage 1: Entity Formation</h4>
               </div>
-              <span class="console-badge-active" id="consoleStepCounter">Step 1 of 5</span>
+              <div class="console-progress-meta">
+                <div class="console-seg-bar" id="consoleSegBar" aria-hidden="true">
+                  <span class="console-seg is-active" data-seg="1"></span>
+                  <span class="console-seg" data-seg="2"></span>
+                  <span class="console-seg" data-seg="3"></span>
+                  <span class="console-seg" data-seg="4"></span>
+                  <span class="console-seg" data-seg="5"></span>
+                </div>
+                <span class="console-badge-active" id="consoleStepCounter">Step 1 of 5</span>
+              </div>
             </div>
 
-            <div id="consoleStepsContainer">
-              <div class="console-step-row current" data-console-step="1">
-                <div>
-                  <strong style="display: block; font-size: 0.9375rem; color: #0B192C;">1. Articles / Companies House
-                    Filing</strong>
-                  <span style="font-size: 0.8125rem; color: #4A6572;">Name check &amp; official state/registry
-                    lodgement</span>
+            <div id="consoleStepsContainer" class="console-steps-container">
+              <div class="console-step-row current" data-console-step="1" tabindex="0" role="button">
+                <div class="console-row-left">
+                  <span class="console-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                  </span>
+                  <div class="console-row-text">
+                    <div class="console-row-title-wrap">
+                      <strong>1. Articles / Companies House Filing</strong>
+                      <span class="console-meta-tag">1&ndash;5 Bus. Days</span>
+                    </div>
+                    <span class="console-row-sub">Name check &amp; official state/registry lodgement</span>
+                  </div>
                 </div>
                 <span class="console-status-pill">Active Stage</span>
               </div>
 
-              <div class="console-step-row upcoming" data-console-step="2">
-                <div>
-                  <strong style="display: block; font-size: 0.9375rem; color: #0B192C;">2. Tax ID &amp; Registrations
-                    (EIN / VAT)</strong>
-                  <span style="font-size: 0.8125rem; color: #4A6572;">IRS Form SS-4 or HMRC VAT/EORI preparation</span>
+              <div class="console-step-row upcoming" data-console-step="2" tabindex="0" role="button">
+                <div class="console-row-left">
+                  <span class="console-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/>
+                    </svg>
+                  </span>
+                  <div class="console-row-text">
+                    <div class="console-row-title-wrap">
+                      <strong>2. Tax ID &amp; Registrations (EIN / VAT)</strong>
+                      <span class="console-meta-tag">IRS / HMRC</span>
+                    </div>
+                    <span class="console-row-sub">IRS Form SS-4 or HMRC VAT/EORI preparation</span>
+                  </div>
                 </div>
-                <span class="console-status-pill">Pending</span>
+                <span class="console-status-pill">Upcoming</span>
               </div>
 
-              <div class="console-step-row upcoming" data-console-step="3">
-                <div>
-                  <strong style="display: block; font-size: 0.9375rem; color: #0B192C;">3. Banking &amp; Payment
-                    Readiness Pack</strong>
-                  <span style="font-size: 0.8125rem; color: #4A6572;">Document package &amp; activity summary (provider
-                    decides)</span>
+              <div class="console-step-row upcoming" data-console-step="3" tabindex="0" role="button">
+                <div class="console-row-left">
+                  <span class="console-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                    </svg>
+                  </span>
+                  <div class="console-row-text">
+                    <div class="console-row-title-wrap">
+                      <strong>3. Banking &amp; Payment Readiness Pack</strong>
+                      <span class="console-meta-tag">Bank Pack</span>
+                    </div>
+                    <span class="console-row-sub">Document package &amp; activity summary (provider decides)</span>
+                  </div>
                 </div>
-                <span class="console-status-pill">Pending</span>
+                <span class="console-status-pill">Upcoming</span>
               </div>
 
-              <div class="console-step-row upcoming" data-console-step="4">
-                <div>
-                  <strong style="display: block; font-size: 0.9375rem; color: #0B192C;">4. Brand &amp; Trademark
-                    Protection</strong>
-                  <span style="font-size: 0.8125rem; color: #4A6572;">USPTO / UK IPO search &amp; application
-                    preparation</span>
+              <div class="console-step-row upcoming" data-console-step="4" tabindex="0" role="button">
+                <div class="console-row-left">
+                  <span class="console-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                  </span>
+                  <div class="console-row-text">
+                    <div class="console-row-title-wrap">
+                      <strong>4. Brand &amp; Trademark Protection</strong>
+                      <span class="console-meta-tag">USPTO / UK IPO</span>
+                    </div>
+                    <span class="console-row-sub">USPTO / UK IPO search &amp; application preparation</span>
+                  </div>
                 </div>
-                <span class="console-status-pill">Pending</span>
+                <span class="console-status-pill">Upcoming</span>
               </div>
 
-              <div class="console-step-row upcoming" data-console-step="5">
-                <div>
-                  <strong style="display: block; font-size: 0.9375rem; color: #0B192C;">5. Ongoing Annual
-                    Compliance</strong>
-                  <span style="font-size: 0.8125rem; color: #4A6572;">Annual reports, confirmation statements &amp;
-                    reminders</span>
+              <div class="console-step-row upcoming" data-console-step="5" tabindex="0" role="button">
+                <div class="console-row-left">
+                  <span class="console-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                  </span>
+                  <div class="console-row-text">
+                    <div class="console-row-title-wrap">
+                      <strong>5. Ongoing Annual Compliance</strong>
+                      <span class="console-meta-tag">Annual</span>
+                    </div>
+                    <span class="console-row-sub">Annual reports, confirmation statements &amp; reminders</span>
+                  </div>
                 </div>
-                <span class="console-status-pill">Pending</span>
+                <span class="console-status-pill">Upcoming</span>
               </div>
             </div>
 
-            <div class="console-progress-track" aria-hidden="true">
-              <div class="console-progress-fill" id="consoleProgressBarFill" style="width: 20%;"></div>
-            </div>
-            <div
-              style="margin-top: 12px; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-              <span id="consoleProgressText" style="font-size: 0.8125rem; font-weight: 600; color: #004E78;">Progress:
-                20% &mdash; Formation Filing Ready</span>
-              <a href="contact.html" class="service-clean-link">Request Itemized Quote &rarr;</a>
+            <div class="console-card-footer">
+              <div class="console-stepper-controls">
+                <button type="button" class="console-nav-btn" id="btnJourneyPrev" disabled>&larr; Previous</button>
+                <button type="button" class="console-nav-btn console-nav-btn--next" id="btnJourneyNext">Next Stage &rarr;</button>
+              </div>
+              <a href="contact.html" id="consoleStageCta" class="console-footer-cta">Request Itemized Quote &rarr;</a>
             </div>
           </div>
         </div>

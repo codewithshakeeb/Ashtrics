@@ -112,26 +112,41 @@ function initJourneyConsole() {
   if (!stepsList || !consoleCard) return;
 
   const stepMeta = {
-    1: { heading: 'Stage 1: Entity Formation', progress: 'Progress: 20% — Formation Filing Ready' },
-    2: { heading: 'Stage 2: Tax IDs & Registrations', progress: 'Progress: 40% — EIN / VAT Preparation' },
-    3: { heading: 'Stage 3: Banking & Payment Prep', progress: 'Progress: 60% — Document Pack Ready' },
-    4: { heading: 'Stage 4: Brand & Trademark Protection', progress: 'Progress: 80% — IP Search & Filing' },
-    5: { heading: 'Stage 5: Annual Compliance & Renewals', progress: 'Progress: 100% — Ongoing Good Standing' }
+    1: { heading: 'Stage 1: Entity Formation', cta: 'Start Entity Formation →', href: 'usa-formation.html' },
+    2: { heading: 'Stage 2: Tax IDs & Registrations', cta: 'Explore EIN & VAT →', href: 'ein-itin.html' },
+    3: { heading: 'Stage 3: Banking & Payment Prep', cta: 'View Banking Readiness →', href: 'banking-payment-support.html' },
+    4: { heading: 'Stage 4: Brand & Trademark Protection', cta: 'Protect Your Brand →', href: 'trademark-registration.html' },
+    5: { heading: 'Stage 5: Annual Compliance & Renewals', cta: 'See Compliance Plans →', href: 'annual-tax-compliance.html' }
   };
 
   const stepItems = stepsList.querySelectorAll('.journey-acc-item');
+  const mobileTabs = document.querySelectorAll('.journey-mobile-tab');
   const consoleRows = consoleCard.querySelectorAll('.console-step-row');
+  const segs = consoleCard.querySelectorAll('.console-seg');
+  const stepsContainer = document.getElementById('consoleStepsContainer');
   const activeHeading = document.getElementById('consoleActiveHeading');
   const stepCounter = document.getElementById('consoleStepCounter');
-  const progressText = document.getElementById('consoleProgressText');
-  const progressBarFill = document.getElementById('consoleProgressBarFill');
+  const prevBtn = document.getElementById('btnJourneyPrev');
+  const nextBtn = document.getElementById('btnJourneyNext');
+  const stageCta = document.getElementById('consoleStageCta');
+  let currentStep = 1;
 
   const activateStep = (stepNum) => {
+    const clamped = Math.max(1, Math.min(5, Number(stepNum) || 1));
+    currentStep = clamped;
+
     stepItems.forEach((btn) => {
       const s = Number(btn.getAttribute('data-step'));
-      const isMatch = s === stepNum;
+      const isMatch = s === clamped;
       btn.classList.toggle('active', isMatch);
       btn.setAttribute('aria-expanded', String(isMatch));
+    });
+
+    mobileTabs.forEach((tab) => {
+      const s = Number(tab.getAttribute('data-step'));
+      const isMatch = s === clamped;
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
     });
 
     consoleRows.forEach((row) => {
@@ -139,33 +154,67 @@ function initJourneyConsole() {
       const pill = row.querySelector('.console-status-pill');
       row.classList.remove('completed', 'current', 'upcoming');
 
-      if (r < stepNum) {
+      if (r < clamped) {
         row.classList.add('completed');
-        if (pill) pill.textContent = 'Completed';
-      } else if (r === stepNum) {
+        if (pill) pill.textContent = '✓ Completed';
+      } else if (r === clamped) {
         row.classList.add('current');
         if (pill) pill.textContent = 'Active Stage';
       } else {
         row.classList.add('upcoming');
-        if (pill) pill.textContent = 'Pending';
+        if (pill) pill.textContent = 'Upcoming';
       }
     });
 
-    const meta = stepMeta[stepNum];
+    segs.forEach((seg) => {
+      const s = Number(seg.getAttribute('data-seg'));
+      seg.classList.toggle('is-active', s <= clamped);
+    });
+
+    if (stepsContainer) {
+      stepsContainer.classList.remove('is-transitioning');
+      void stepsContainer.offsetWidth;
+      stepsContainer.classList.add('is-transitioning');
+    }
+
+    const meta = stepMeta[clamped];
     if (meta) {
       if (activeHeading) activeHeading.textContent = meta.heading;
-      if (stepCounter) stepCounter.textContent = `Step ${stepNum} of 5`;
-      if (progressText) progressText.textContent = meta.progress;
-      if (progressBarFill) progressBarFill.style.width = `${stepNum * 20}%`;
+      if (stepCounter) stepCounter.textContent = `Step ${clamped} of 5`;
+      if (stageCta) {
+        stageCta.textContent = meta.cta;
+        stageCta.setAttribute('href', meta.href);
+      }
     }
+
+    if (prevBtn) prevBtn.disabled = clamped <= 1;
+    if (nextBtn) nextBtn.disabled = clamped >= 5;
   };
 
   stepItems.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const stepNum = Number(btn.getAttribute('data-step'));
-      activateStep(stepNum);
+    btn.addEventListener('click', () => activateStep(btn.getAttribute('data-step')));
+  });
+
+  mobileTabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateStep(tab.getAttribute('data-step')));
+  });
+
+  consoleRows.forEach((row) => {
+    row.addEventListener('click', () => activateStep(row.getAttribute('data-console-step')));
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateStep(row.getAttribute('data-console-step'));
+      }
     });
   });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => activateStep(currentStep - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => activateStep(currentStep + 1));
+  }
 }
 
 /* ==========================================================================
